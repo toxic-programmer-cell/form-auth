@@ -1,5 +1,106 @@
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+
 const Signup = () => {
-  return <div>Signup Page</div>;
+  const [showPassword, setShowPassword] = useState(false);
+  return (
+    <div className="flex items-center justify-center w-full h-screen bg-orange-50">
+      <div className=" rounded-xl shadow-lg w-full max-w-md p-8 border-[1px] bg-white border-amber-200">
+        <h1 className="font-extrabold text-2xl mb-8 text-center">
+          <strong>SignUp</strong>
+        </h1>
+
+        {/* Name */}
+        <div className="mb-3">
+          <label
+            htmlFor="name"
+            className="block font-medium mb-1 text-gray-700"
+          >
+            Name
+          </label>
+          <input
+            type="text"
+            className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
+            placeholder="Enter your name"
+          />
+        </div>
+
+        {/* Username */}
+        <div className="mb-3">
+          <label
+            htmlFor="name"
+            className="block font-medium mb-1 text-gray-700"
+          >
+            username
+          </label>
+          <input
+            type="text"
+            className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
+            placeholder="Enter your username"
+          />
+        </div>
+
+        {/* email */}
+        <div className="mb-3">
+          <label
+            htmlFor="name"
+            className="block font-medium mb-1 text-gray-700"
+          >
+            email
+          </label>
+          <input
+            type="text"
+            className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
+            placeholder="Enter your email"
+          />
+        </div>
+
+        {/* phone */}
+        <div className="mb-3">
+          <label
+            htmlFor="name"
+            className="block font-medium mb-1 text-gray-700"
+          >
+            Phone Number
+          </label>
+          <input
+            type="text"
+            className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
+            placeholder="Enter your phone number"
+          />
+        </div>
+
+        {/* password */}
+        <div className="mb-3">
+          <label
+            htmlFor="name"
+            className="block font-medium mb-1 text-gray-700"
+          >
+            password
+          </label>
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
+              placeholder="Enter Your Password"
+            />
+            <button
+              className="absolute right-3 top-3.5 text-gray-500 cursor-pointer"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEye /> : <FaEyeSlash />}
+            </button>
+          </div>
+        </div>
+        <button
+          className={`w-full font-semibold py-2 rounded-lg transition duration-200 cursor-pointer bg-[#ff4d2d] text-white hover:bg-[#e64323]`}
+          // onClick={handleSignUp}
+        >
+          Sign Up
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default Signup;
