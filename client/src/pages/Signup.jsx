@@ -1,9 +1,15 @@
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import {
+  EMAIL_REGEX,
+  PASSWORD_REGEX,
+  PHONE_REGEX,
+  USERNAME_REGEX,
+} from "../utils/constent";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState({});
   const [formData, setFormData] = useState({
     name: "",
     username: "",
@@ -12,13 +18,53 @@ const Signup = () => {
     password: "",
   });
 
+  const validate = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required";
+    } else if (formData.name.length < 2) {
+      newErrors.name = "Name must be at least 2 characters long";
+    }
+
+    if (!formData.username.trim()) {
+      newErrors.username = "Username is required";
+    } else if (!USERNAME_REGEX.test(formData.username)) {
+      newErrors.username =
+        "Username must be 3–20 chars (letters, numbers, _ or .)";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!EMAIL_REGEX.test(formData.email)) {
+      newErrors.email = "Invalid email format";
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone is required";
+    } else if (!PHONE_REGEX.test(formData.phone.trim())) {
+      newErrors.phone = "Invalid phone format";
+    }
+
+    if (!formData.password.trim()) {
+      newErrors.password = "Password is required";
+    } else if (!PASSWORD_REGEX.test(formData.password)) {
+      newErrors.password = "Password must be at least 8 characters long";
+    }
+
+    setError(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleChange = (e) => {
     // console.log(e.target);
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    validate();
   };
 
   const handleSignUp = () => {
+    if (!validate()) return;
     console.log("Form Data Submitted:", formData);
   };
 
@@ -45,6 +91,7 @@ const Signup = () => {
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your name"
           />
+          {error.name && <p className="text-red-500 text-sm">{error.name}</p>}
         </div>
 
         {/* Username */}
@@ -63,6 +110,9 @@ const Signup = () => {
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your username"
           />
+          {error.username && (
+            <p className="text-red-500 text-sm">{error.username}</p>
+          )}
         </div>
 
         {/* email */}
@@ -81,6 +131,7 @@ const Signup = () => {
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your email"
           />
+          {error.email && <p className="text-red-500 text-sm">{error.email}</p>}
         </div>
 
         {/* phone */}
@@ -99,6 +150,7 @@ const Signup = () => {
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your phone number"
           />
+          {error.phone && <p className="text-red-500 text-sm">{error.phone}</p>}
         </div>
 
         {/* password */}
@@ -124,6 +176,9 @@ const Signup = () => {
             >
               {showPassword ? <FaEye /> : <FaEyeSlash />}
             </button>
+            {error.password && (
+              <p className="text-red-500 text-sm">{error.password}</p>
+            )}
           </div>
         </div>
         <button
