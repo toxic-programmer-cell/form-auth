@@ -3,7 +3,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import {
   EMAIL_REGEX,
   PASSWORD_REGEX,
-  PHONE_REGEX,
+  // PHONE_REGEX,
   USERNAME_REGEX,
 } from "../utils/constent";
 
@@ -42,7 +42,7 @@ const Signup = () => {
 
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone is required";
-    } else if (!PHONE_REGEX.test(formData.phone.trim())) {
+    } else if (formData.phone.length < 9) {
       newErrors.phone = "Invalid phone format";
     }
 
