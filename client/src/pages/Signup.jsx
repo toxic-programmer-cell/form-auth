@@ -3,6 +3,25 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    username: "",
+    email: "",
+    phone: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    // console.log(e.target);
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSignUp = () => {
+    console.log("Form Data Submitted:", formData);
+  };
+
   return (
     <div className="flex items-center justify-center w-full h-screen bg-orange-50">
       <div className=" rounded-xl shadow-lg w-full max-w-md p-8 border-[1px] bg-white border-amber-200">
@@ -19,6 +38,9 @@ const Signup = () => {
             Name
           </label>
           <input
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
             type="text"
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your name"
@@ -34,6 +56,9 @@ const Signup = () => {
             username
           </label>
           <input
+            name="username"
+            value={formData.username}
+            onChange={handleChange}
             type="text"
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your username"
@@ -49,6 +74,9 @@ const Signup = () => {
             email
           </label>
           <input
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
             type="text"
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your email"
@@ -64,6 +92,9 @@ const Signup = () => {
             Phone Number
           </label>
           <input
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
             type="text"
             className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
             placeholder="Enter your phone number"
@@ -80,6 +111,9 @@ const Signup = () => {
           </label>
           <div className="relative">
             <input
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
               type={showPassword ? "text" : "password"}
               className="w-full rounded-lg border-amber-600 border py-2 px-3 focus: outline-orange-600 focus:ring-1 focus:ring-orange-600"
               placeholder="Enter Your Password"
@@ -94,7 +128,7 @@ const Signup = () => {
         </div>
         <button
           className={`w-full font-semibold py-2 rounded-lg transition duration-200 cursor-pointer bg-[#ff4d2d] text-white hover:bg-[#e64323]`}
-          // onClick={handleSignUp}
+          onClick={handleSignUp}
         >
           Sign Up
         </button>
