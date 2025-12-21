@@ -6,10 +6,13 @@ import {
   // PHONE_REGEX,
   USERNAME_REGEX,
 } from "../utils/constent";
+import api from "../api/axios";
+import { ClipLoader } from "react-spinners";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState({});
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     username: "",
@@ -63,9 +66,25 @@ const Signup = () => {
     validate();
   };
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     if (!validate()) return;
-    console.log("Form Data Submitted:", formData);
+
+    try {
+      setLoading(true);
+      const res = await api.post("/api/auth/signup", formData);
+      // console.log(res.data);
+      setFormData({
+        name: "",
+        username: "",
+        email: "",
+        phone: "",
+        password: "",
+      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -182,10 +201,14 @@ const Signup = () => {
           </div>
         </div>
         <button
-          className={`w-full font-semibold py-2 rounded-lg transition duration-200 cursor-pointer bg-[#ff4d2d] text-white hover:bg-[#e64323]`}
+          className={`w-full font-semibold py-2 rounded-lg transition duration-200 cursor-pointer ${
+            loading
+              ? "opacity-50 cursor-not-allowed"
+              : "bg-[#ff4d2d] text-white hover:bg-[#e64323]"
+          }`}
           onClick={handleSignUp}
         >
-          Sign Up
+          {loading ? <ClipLoader size={20} color={"#ffffff"} /> : "Sign Up"}
         </button>
       </div>
     </div>
