@@ -6,6 +6,7 @@ const Home = () => {
     <div>
       <h1>Home Page</h1>
       <p onClick={() => navigate("/signup")}>signup</p>
+      <p onClick={() => navigate("/signin")}>signin</p>
     </div>
   );
 };

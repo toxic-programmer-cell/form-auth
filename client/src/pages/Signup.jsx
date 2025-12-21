@@ -8,6 +8,7 @@ import {
 } from "../utils/constent";
 import api from "../api/axios";
 import { ClipLoader } from "react-spinners";
+import { useNavigate } from "react-router-dom";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -20,6 +21,8 @@ const Signup = () => {
     phone: "",
     password: "",
   });
+
+  const navigate = useNavigate();
 
   const validate = () => {
     const newErrors = {};
@@ -210,6 +213,10 @@ const Signup = () => {
         >
           {loading ? <ClipLoader size={20} color={"#ffffff"} /> : "Sign Up"}
         </button>
+        <p>
+          Already have an account?
+          <span onClick={() => navigate("/signin")}>Sign In</span>
+        </p>
       </div>
     </div>
   );
