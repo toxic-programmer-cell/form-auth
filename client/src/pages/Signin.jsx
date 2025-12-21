@@ -52,11 +52,11 @@ const Signin = () => {
 
     try {
       setLoading(true);
-      console.log(formData);
+      //   console.log(formData);
       const res = await api.post("/api/auth/signin", formData, {
         withCredentials: true,
       });
-      console.log(res.data);
+      //   console.log(res.data);
       navigate("/");
 
       setFormData({
